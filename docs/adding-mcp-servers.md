@@ -323,6 +323,33 @@ Using MCP remote proxy:
 }
 ```
 
+For a remote server that authenticates with a bearer token, pass it through
+`mcp-remote`'s `--header` flag and template the key from the environment.
+For example, [Floo](https://getfloo.com/docs/guides/mcp) lets agents build
+and run production web apps (hosting, Postgres, auth, scheduled jobs and
+storage) through its remote MCP server at `https://api.getfloo.com/mcp`
+(Streamable HTTP). Set `FLOO_KEY` to your Floo API key in `.env`, then use
+the `floo` server in an agent config like any other server:
+
+```json
+{
+  "floo": {
+    "stdio": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://api.getfloo.com/mcp",
+        "--header",
+        "Authorization: Bearer {{FLOO_KEY}}"
+      ]
+    },
+    "env": {
+      "FLOO_KEY": "{{FLOO_KEY}}"
+    }
+  }
+}
+```
+
 ## Environment Variables and Configuration
 
 ### Setting Environment Variables
