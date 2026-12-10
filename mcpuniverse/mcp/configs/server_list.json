@@ -359,6 +359,21 @@
     }
   },
 
+  "floo": {
+    "stdio": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://api.getfloo.com/mcp",
+        "--header",
+        "Authorization: Bearer {{FLOO_KEY}}"
+      ]
+    },
+    "env": {
+      "FLOO_KEY": "{{FLOO_KEY}}"
+    }
+  },
+
   "serper-search": {
     "stdio": {
       "command": "python3",
